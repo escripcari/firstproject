@@ -1,0 +1,54 @@
+
+
+In ProviderRepository.php line 205:
+                                                                  
+  [Error]                                                         
+  Class "Modules\Admin\Providers\AdminServiceProvider" not found  
+                                                                  
+
+Exception trace:
+  at /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/ProviderRepository.php:205
+ Illuminate\Foundation\ProviderRepository->createProvider() at /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/ProviderRepository.php:141
+ Illuminate\Foundation\ProviderRepository->compileManifest() at /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/ProviderRepository.php:60
+ Illuminate\Foundation\ProviderRepository->load() at /var/www/html/vendor/nwidart/laravel-modules/src/ModulesServiceProvider.php:32
+ Nwidart\Modules\ModulesServiceProvider->registerModules() at /var/www/html/vendor/nwidart/laravel-m Nwidart\Modules\ModulesServiceProvider->registerModules() dules\LaravelModulesServiceProvider->register() at /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:896
+ Illuminate\Foundation\Application->register() at /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/ProviderRepository.php:74
+ Illuminate\Foundation\ProviderRepository->load() at /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:871
+ Illuminate\Foundation\Application->registerConfiguredProviders() at /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/RegisterProviders.php:37
+ Illuminate\Foundation\Bootstrap\RegisterProviders->bootstrap() at /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:342
+ Illuminate\Foundation\Application->bootstrapWith() at /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php:473
+ Illuminate\Foundation\Console\Kernel->bootstrap() at /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/ComposerScripts.php:75
+ Illuminate\Foundation\ComposerScripts::prePackageUninstall() at phar:///usr/local/bin/composer/src/Composer/EventDispatcher/EventDispatcher.php:515
+ Composer\EventDispatcher\EventDispatcher->executeEventPhpScript() at phar:///usr/local/bin/composer/src/Composer/EventDispatcher/EventDispatcher.php:289
+ Composer\EventDispatcher\EventDispatcher->doDispatch() at phar:///usr/local/bin/composer/src/Composer/EventDispatcher/EventDispatcher.php:161
+ Composer\EventDispatcher\EventDispatcher->dispatchPackageEvent() at phar:///usr/local/bin/composer/src/Composer/Installer/InstallationManager.php:370
+ Composer\Installer\InstallationManager->executeBatch() at phar:///usr/local/bin/composer/src/Composer/Installer/InstallationManager.php:323
+ Composer\Installer\InstallationManager->downloadAndExecuteBatch() at phar:///usr/local/bin/composer/src/Composer/Installer/InstallationManager.php:221
+ Composer\Installer\InstallationManager->execute() at phar:///usr/local/bin/composer/src/Composer/Installer.php:845
+ Composer\Installer->doInstall() at phar:///usr/local/bin/composer/src/Composer/Installer.php:655
+ Composer\Installer->doUpdate() at phar:///usr/local/bin/composer/src/Composer/Installer.php:300
+ Composer\Installer->run() at phar:///usr/local/bin/composer/src/Composer/Command/RemoveCommand.php:297
+ Composer\Command\RemoveCommand->execute() at phar:///usr/local/bin/composer/vendor/symfony/console/Command/Command.php:298
+ Symfony\Component\Console\Command\Command->run() at phar:///usr/local/bin/composer/vendor/symfony/console/Application.php:1040
+ Symfony\Component\Console\Application->doRunCommand() at phar:///usr/local/bin/composer/vendor/symfony/console/Application.php:301
+ Symfony\Component\Console\Application->doRun() at phar:///usr/local/bin/composer/src/Composer/Console/Application.php:418
+ Composer\Console\Application->doRun() at phar:///usr/local/bin/composer/vendor/symfony/console/Application.php:171
+ Symfony\Component\Console\Application->run() at phar:///usr/local/bin/composer/src/Composer/Console/Application.php:138
+ Composer\Console\Application->run() at phar:///usr/local/bin/composer/bin/composer:112
+ require() at /usr/local/bin/composer:29
+
+remove [--dev] [--dry-run] [--no-progress] [--no-update] [--no-install] [--no-audit] [--audit-format AUDIT-FORMAT] [--update-no-dev] [-w|--update-with-dependencies] [-W|--update-with-all-dependencies] [--with-all-dependencies] [--no-update-with-dependencies] [-m|--minimal-changes] [--unused] [--ignore-platform-req IGNORE-PLATFORM-REQ] [--ignore-platform-reqs] [-o|--optimize-autoloader] [-a|--classmap-authoritative] [--apcu-autoloader] [--apcu-autoloader-prefix APCU-AUTOLOADER-PREFIX] [--] [<packages>...]
+
+Composer [remove nwidart/laravel-modules] failed, composer command failed: exit status 1. stderr=
+escripcari@MacBookPro firstproject % 
+
+ddev ssh
+
+# Внутри контейнера выполните:
+# 1. Удаление кэша пакета модулей (может называться по-разному, но чаще так)
+rm -f bootstrap/cache/modules.php
+
+# 2. Удаление общего кэша Laravel
+rm -f bootstrap/cache/*.php
+
+exit
